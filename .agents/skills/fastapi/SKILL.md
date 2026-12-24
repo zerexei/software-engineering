@@ -1,7 +1,6 @@
 ---
 name: fastapi
-description: >-
- Use this skill whenever building, modifying, or testing Python backend APIs, FastAPI routes (APIRouter), async SQLAlchemy 2.0 ORM models, Alembic database migrations, Pydantic v2 validation schemas, dependency injection, async WebSockets, Celery Redis background tasks, or pytest-asyncio test suites.
+description: Use this skill whenever building, modifying, or testing Python backend APIs, FastAPI routes (APIRouter), async SQLAlchemy 2.0 ORM models, Alembic database migrations, Pydantic v2 validation schemas, dependency injection, async WebSockets, Celery Redis background tasks, or pytest-asyncio test suites.
 ---
 
 
@@ -69,10 +68,10 @@ This document serves as the master decision matrix and index for AI agents build
 
 ## Agent Execution Directives
 
-1.**Domain Isolation**: Maintain domain boundaries (`auth/`, `users/`, `shared/`). Never leak business logic into route handlers.
-2.**Strict Typing**: Enforce explicit return types on public functions, target Python 3.12+, and avoid `Any` or `type: ignore`.
-3.**Async First**: Use async route handlers (`async def`) and non-blocking I/O (`AsyncSession`, `httpx.AsyncClient`).
-4.**Automated Testing**: Write Pytest tests mirroring source structure in `tests/` for all features covering success and error branches.
+1. **Domain Isolation**: Maintain domain boundaries (`auth/`, `users/`, `shared/`). Never leak business logic into route handlers.
+2. **Strict Typing**: Enforce explicit return types on public functions, target Python 3.12+, and avoid `Any` or `type: ignore`.
+3. **Async First**: Use async route handlers (`async def`) and non-blocking I/O (`AsyncSession`, `httpx.AsyncClient`).
+4. **Automated Testing**: Write Pytest tests mirroring source structure in `tests/` for all features covering success and error branches.
 
 ---
 

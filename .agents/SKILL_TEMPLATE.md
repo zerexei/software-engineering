@@ -38,4 +38,3 @@ description: <What the skill does. Use when activation conditions apply.>
 ## References
 
 - [<Reference Name>](references/<filename>.md) — Read when <condition>.
-- 

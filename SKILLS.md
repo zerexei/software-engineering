@@ -26,7 +26,7 @@ Select `data-systems`, `ai-engineering` and `adrelle-design-system` individually
 
 ## Where guidance belongs
 
-- Keep architecture, system design, testing, application security, observability and reviews in `engineering-standards`. Framework skills own the concrete implementation.
+- Keep architecture, system design, testing, application security, observability, developer tooling and reviews in `engineering-standards`. Framework skills own the concrete implementation.
 - Keep PostgreSQL, Redis, migrations, consistency and messaging in `data-systems`.
 - Use `infrastructure-standards` for cross-service decisions and recovery. Pair `infra-aws` with `infra-terraform` for AWS resources authored in HCL.
 - Add a reference when a topic shares an existing activation and installation boundary. Add a skill when a project would select it independently.

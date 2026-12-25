@@ -1,6 +1,6 @@
 ---
 name: engineering-standards
-description: Use for system design, application boundaries, API contracts, multi-tenancy, application security, observability, testing strategy, reliability, Git conventions and code reviews.
+description: Use for system design, application boundaries, API contracts, multi-tenancy, application security, observability, testing strategy, reliability, Git conventions, code reviews, Makefiles and shared developer commands for local development and CI.
 ---
 
 ## Guidelines
@@ -28,3 +28,4 @@ Run the affected tests, static analysis and repository checks. Report skipped ch
 - [observability.md](references/observability.md) — Read when adding structured logging, OpenTelemetry tracing, or metrics and alerts.
 - [testing.md](references/testing.md) — Read when writing unit, integration, or Playwright E2E tests or following TDD.
 - [git-and-reviews.md](references/git-and-reviews.md) — Read when naming branches, writing commits, opening PRs, or reviewing code.
+- [developer-tooling.md](references/developer-tooling.md) — Read when defining Make targets, setup scripts or shared local and CI commands.

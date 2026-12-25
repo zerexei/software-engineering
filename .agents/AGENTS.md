@@ -10,7 +10,7 @@ Thin router and execution governance for AI coding agents. Detailed conventions 
 5. Shared standards and domain guidance (`infrastructure-standards`, `engineering-standards`, `data-systems`, `ai-engineering`, `frontend-standards`).
 
 ## Skill Routing Matrix
-- Architecture, system design, testing, security, observability & reviews: `.agents/skills/engineering-standards/`
+- Architecture, system design, testing, security, observability, developer tooling & reviews: `.agents/skills/engineering-standards/`
 - PostgreSQL, Redis, data modeling, transactions & pipelines: `.agents/skills/data-systems/`
 - LLMs, RAG, agents, evals & agentic workflows: `.agents/skills/ai-engineering/`
 - Backend Python (FastAPI): `.agents/skills/backend-fastapi/`

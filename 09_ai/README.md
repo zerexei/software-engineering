@@ -2,7 +2,7 @@
 
 Dedicated directory for AI automation runners, prompt templates, autonomous developer workflows, and LLM orchestration.
 
-All workspace coding rules and framework guidelines are maintained at the root customization folder [.agents/](file:///home/angelo/projects/software-engineering/.agents/).
+All workspace coding rules and framework guidelines are maintained at the root customization folder [.agents/](../.agents/).
 
 ---
 
@@ -42,11 +42,4 @@ All workspace coding rules and framework guidelines are maintained at the root c
 
 ## 🔗 Integration with IDE Skills (`.agents/`)
 
-All prompt templates in `workflows/prompts/` dynamically reference workspace standards from `.agents/`:
-- **Workspace Rules**: [.agents/AGENTS.md](file:///home/angelo/projects/software-engineering/.agents/AGENTS.md)
-- **FastAPI Skill**: [.agents/skills/fastapi/SKILL.md](file:///home/angelo/projects/software-engineering/.agents/skills/fastapi/SKILL.md)
-- **Laravel Skill**: [.agents/skills/laravel/SKILL.md](file:///home/angelo/projects/software-engineering/.agents/skills/laravel/SKILL.md)
-- **React Skill**: [.agents/skills/react/SKILL.md](file:///home/angelo/projects/software-engineering/.agents/skills/react/SKILL.md)
-- **Vue Skill**: [.agents/skills/vue/SKILL.md](file:///home/angelo/projects/software-engineering/.agents/skills/vue/SKILL.md)
-- **Frontend Core Skill**: [.agents/skills/frontend-core/SKILL.md](file:///home/angelo/projects/software-engineering/.agents/skills/frontend-core/SKILL.md)
-- **Engineering Standards**: [.agents/skills/engineering-standards/SKILL.md](file:///home/angelo/projects/software-engineering/.agents/skills/engineering-standards/SKILL.md)
+See the [skill catalog and installation guide](../SKILLS.md) for individual imports and the [workspace rules](../.agents/AGENTS.md) for routing.

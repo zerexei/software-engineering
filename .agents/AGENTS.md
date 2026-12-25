@@ -1,46 +1,41 @@
-# Workspace Rules: .agents/AGENTS.md
+# Workspace Rules: `.agents/AGENTS.md`
 
-## Core Philosophy & Constraints
-- **Agent Execution Governance**: Enforce architectural discipline, zero-hallucination source inspection, and test-driven verification across all software engineering phases.
-- **Strict Verification Protocol**: Never mark tasks complete without executing target test suites (`pytest`, `pest`, `vitest`) and static linters (`ruff`, `phpstan`, `tsc`).
-- **Zero-Hallucination Policy**: Prohibit referencing file paths, model fields, DB schemas, or API routes without first inspecting the authoritative local source files.
-- **Domain Decoupling**: Strictly separate HTTP transport layers (APIRouter / Controllers) from core business logic (Services / Actions) and persistence models.
-- **Fail-Safe Tenancy**: Enforce `tenant_id` scoping across all database queries, mutations, and resource lookups.
+Thin router and execution governance for AI coding agents. Detailed conventions live in `.agents/skills/`; do not duplicate them here.
 
-## Production Boilerplate / Standard Pattern
+## Precedence Order
+1. Authoritative local source files, lockfiles, tests, and schemas in the target repo.
+2. Repo-specific `AGENTS.md` or user instructions for the current task.
+3. Project design system (`adrelle-design-system` when `@adrelle/design-system` is in `package.json`).
+4. Domain / framework skills (`infra-terraform`, `infra-kubernetes`, `backend-fastapi`, `backend-laravel`, `frontend-react`, `frontend-vue`, `infra-docker`, `infra-aws`, `infra-cicd`, `infra-linux`).
+5. Shared standards and domain guidance (`infrastructure-standards`, `engineering-standards`, `data-systems`, `ai-engineering`, `frontend-standards`).
 
-```yaml
-agent_context:
-  purpose: Agentic Software Engineering Workflow
-  skill_routing_matrix:
-    governance: ".agents/skills/engineering-standards/"
-    backend_python: ".agents/skills/fastapi/"
-    backend_php: ".agents/skills/laravel/"
-    frontend_design: ".agents/skills/frontend-core/"
-    design_system: ".agents/skills/adrelle-system/"
-    frontend_react: ".agents/skills/react/"
-    frontend_vue: ".agents/skills/vue/"
-    containers: ".agents/skills/docker/"
-    cloud_aws: ".agents/skills/aws/"
-    host_os: ".agents/skills/linux/"
-    delivery: ".agents/skills/cicd/"
-  lifecycle_execution_order:
-    - Step 1 [Inspect]: Read authoritative local files and domain SKILL.md before proposing code.
-    - Step 2 [Contracts]: Define strict Pydantic v2 / Form Request / Zod input-output schemas.
-    - Step 3 [Domain]: Implement business logic inside isolated Service or Action classes.
-    - Step 4 [Design]: If @adrelle/design-system exists in package.json, strictly follow adrelle-design-system; otherwise cross-reference frontend-core.
-    - Step 5 [Verify]: Run static analysis (ruff, phpstan, tsc) and relevant unit/feature test suites.
-```
+## Skill Routing Matrix
+- Architecture, system design, testing, security, observability & reviews: `.agents/skills/engineering-standards/`
+- PostgreSQL, Redis, data modeling, transactions & pipelines: `.agents/skills/data-systems/`
+- LLMs, RAG, agents, evals & agentic workflows: `.agents/skills/ai-engineering/`
+- Backend Python (FastAPI): `.agents/skills/backend-fastapi/`
+- Backend PHP (Laravel): `.agents/skills/backend-laravel/`
+- Frontend standards & tokens: `.agents/skills/frontend-standards/`
+- Design system (`@adrelle/design-system`): `.agents/skills/adrelle-design-system/`
+- Frontend React: `.agents/skills/frontend-react/`
+- Frontend Vue: `.agents/skills/frontend-vue/`
+- Infrastructure design, deployment and recovery: `.agents/skills/infrastructure-standards/`
+- Terraform modules, state & plans: `.agents/skills/infra-terraform/`
+- Kubernetes workloads & services: `.agents/skills/infra-kubernetes/`
+- Containers & Compose: `.agents/skills/infra-docker/`
+- AWS services: `.agents/skills/infra-aws/`
+- Linux & shell scripting: `.agents/skills/infra-linux/`
+- CI/CD (GitHub Actions): `.agents/skills/infra-cicd/`
 
-## Forbidden Anti-Patterns
-- **Fat Controllers / Handlers**: Placing business logic or raw database queries directly inside route handlers.
-- **Silent Error Swallowing**: Empty catch/except blocks or returning dummy fallbacks without structured logging.
-- **Unverified Assumptions**: Writing code based on guessed schemas, endpoints, or dependencies without reading source files first.
-- **Blocking I/O in Async Loops**: Using synchronous database drivers or blocking requests inside async event loops.
-- **AI Frontend Artifacts**: Purple glow orbs, decorative emojis (e.g. sparkles, rocket), generic Tailwind colors (`bg-blue-600`), or non-standard border-radius.
+## Execution & Scope Discipline
+- **Inspect first**: Read authoritative local files and the relevant `SKILL.md` before proposing or editing code. Never guess file paths, schemas, APIs, or dependency versions.
+- **Minimal scope**: Keep diffs focused on the requested task. No drive-by refactors or unrequested dependency changes.
+- **Multi-tenant repos**: Enforce `tenant_id` scoping on all queries, mutations, and lookups whenever the repo is multi-tenant.
+- **Verify before completing**: Run the repo's relevant linters, type checks, and test suites; report any failed or skipped checks explicitly.
 
-## Verification & Testing
-- **Cross-Skill Verification**: Confirm all code changes adhere to the domain rules in `.agents/skills/`.
-- **Static Analysis Gate**: Verify zero errors from `ruff check`, `phpstan analyse --level=8`, or `npx tsc --noEmit`.
-- **Runtime Validation**: Execute unit, integration, or feature test suites to confirm runtime correctness before completion.
-
+## Escalation Gates (Stop & Ask First)
+- Destructive database migrations (column/table drops, irreversible backfills)
+- Auth, RBAC, IAM, or security-boundary changes
+- Adding new runtime dependencies or upgrading major versions
+- Disabling failing tests, linters, or CI checks
+- Modifying production deployment workflows, secrets, or infrastructure state

@@ -2,6 +2,8 @@
 
 Welcome to my **Software Engineering Second Brain**, a structured knowledge base for tracking production-ready patterns, architectural concepts, deployment blueprints, and developer agent workflows.
 
+[Browse and install agent skills](SKILLS.md)
+
 ---
 
 ## 🧭 System Architecture & Directory Index

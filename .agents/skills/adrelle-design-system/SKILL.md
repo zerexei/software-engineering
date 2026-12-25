@@ -1,48 +1,33 @@
 ---
 name: adrelle-design-system
-description: >-
-  Use this skill whenever "@adrelle/design-system" exists in package.json (in dependencies, devDependencies, peerDependencies, or name). Follow and use the design system instead of rolling custom CSS classes or making an ad-hoc design system.
+description: Use for UI work in packages that define or depend on @adrelle/design-system. Check the relevant package.json and reuse the installed tokens, classes and components.
 ---
 
-# AD Technology Design System Skill
+## Guidelines
 
-Follow and use `@adrelle/design-system` whenever it exists in the project.
+- Check `package.json` first; whenever `@adrelle/design-system` is present, use its tokens, classes, and components instead of creating custom CSS or an ad-hoc design system.
+- Inspect the installed package version's exports and CSS entrypoints (`node_modules/@adrelle/design-system/` or local `src/css/`) to confirm exact token names, component classes, and layout utilities—never guess obsolete classes.
+- Use CSS variables and semantic theme tokens for colors, borders, radii, and spacing; rely on `.dark` on `:root` (`<html class="dark">`) to switch themes instead of adding manual `dark:` utility prefixes.
+- Never introduce AI visual artifacts (purple glow orbs, decorative emojis in buttons/headers, or arbitrary non-standard border radii).
 
-## 1. When to Use
-Check `package.json`. If `@adrelle/design-system` is present (in `dependencies`, `devDependencies`, `peerDependencies`, or `name`):
-- **Do not invent custom CSS classes or create your own design system.**
-- **Use the installed design system.**
+## Patterns
 
----
-
-## 2. Inspect the Version
-Because classes, tokens, and components can evolve across versions:
-1. Inspect the package's exports in `package.json` and its CSS entrypoints (in `node_modules/@adrelle/design-system/` or local `src/css/`).
-2. Authoritatively check the available:
-   - CSS tokens (colors, radii, shadows)
-   - Component classes (buttons, cards, forms, tables, modals, etc.)
-   - Layout utilities
-3. Use what that specific version provides rather than guessing or hardcoding obsolete classes.
-
----
-
-## 3. Stylesheet Setup (Tailwind CSS v4)
-Integrate the design system into your stylesheet:
+### Stylesheet Setup (Tailwind CSS v4)
 
 ```css
 @import "tailwindcss";
-
-/* Import design system theme & components */
 @import "@adrelle/design-system/app.css";
 ```
 
-Theme switching is driven entirely by CSS variables. Toggling `.dark` on `:root` (`<html class="dark">`) automatically switches all semantic variables (`--background`, `--card`, `--border`, `--foreground`, etc.) without needing `dark:` utility prefixes.
+For projects without Tailwind, import the bundle directly:
 
-*(For projects without Tailwind, import the clean CSS bundle directly: `@import "@adrelle/design-system";`)*
+```css
+@import "@adrelle/design-system";
+```
 
----
+## Verification
 
-## 4. Golden Rules
-- **Prefer design system components**: If a component exists in the design system (button, badge, dialog, table, card, etc.), use its classes and structure.
-- **Use semantic tokens**: Use the system's CSS variables and semantic theme tokens for colors, borders, and spacing instead of arbitrary hardcoded values.
-- **Zero AI artifacts**: Never introduce purple glowing orbs, decorative emojis in action buttons/headers, or arbitrary non-standard border radii.
+- Verify all UI components reuse `@adrelle/design-system` classes/tokens matching the installed version.
+- Verify dark/light mode toggles cleanly via `.dark` on `<html>` with no broken contrast.
+- Run the project's build/lint checks and inspect rendered states if UI changed.
+- Report failed or skipped checks.

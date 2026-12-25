@@ -1,0 +1,35 @@
+name: Validate skills
+on:
+  push:
+    paths: ['.agents/**', 'scripts/*skills*.py', '.github/workflows/validate-skills.yml']
+  pull_request:
+    paths: ['.agents/**', 'scripts/*skills*.py', '.github/workflows/validate-skills.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DISABLE_TELEMETRY: '1'
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - name: Validate metadata, references and routing
+        run: |
+          python -m pip install PyYAML==6.0.2
+          python scripts/validate_skills.py
+          python -m unittest discover -s scripts -p 'test_skills.py'
+      - name: Verify skills CLI discovery
+        run: |
+          npx --yes skills@1.12.2 add . --list > "$RUNNER_TEMP/skills.txt"
+          python scripts/validate_skills.py --cli-list "$RUNNER_TEMP/skills.txt"

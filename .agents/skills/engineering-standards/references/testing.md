@@ -40,5 +40,5 @@ Assert:
 
 - Verify every bug fix includes a regression test that fails without the fix.
 - Verify multi-tenant endpoints have explicit cross-tenant isolation tests.
-- Run unit, integration, and E2E suites in CI with coverage reporting (`>= 80%`) and zero skipped-without-reason tests.
+- Run unit, integration, and E2E suites in CI with domain line coverage reporting (`>= 80%`) and zero skipped-without-reason tests.
 - Report failed or skipped checks.

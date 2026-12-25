@@ -1,90 +1,27 @@
 ---
 name: docker
-description: >-
- Use this skill whenever creating, optimizing, or debugging Dockerfiles, multi-stage container builds (<200MB), non-root security (USER appuser), Docker Compose local development environments, Traefik v3 ingress routing, or container healthchecks.
+description: Standardizes Dockerfiles, multi-stage builds (<200MB), Docker Compose orchestration, resource limits, networking, healthchecks, Traefik v3 ingress, and non-root container security. Use when creating, optimizing, or debugging Dockerfiles, Compose files, container healthchecks, or production stacks.
 ---
 
+## Guidelines
 
-# Docker Containerization & Orchestration Skill Registry
+- Separate build toolchains from final runtime images using multi-stage builds (< 50MB static, < 200MB Python/Node).
+- Prefer lightweight base images (`node:25-alpine`, `ghcr.io/astral-sh/uv:python3.12-trixie-slim`, `php:8.3-fpm-alpine`, `postgres:18-alpine`, `redis:8.6-alpine`, `traefik:v3.0`).
+- Use dedicated non-root users (`USER appuser:appgroup`) for all production runtime containers.
+- Use `x-limits` and `x-worker` YAML anchors in Compose files to standardize resource limits and worker heartbeat checks.
+- Use `depends_on` with `condition: service_healthy` when services depend on databases, caches, or upstream readiness.
+- Isolate internal services (databases, Redis) on `internal: true` bridge networks.
+- Never run production containers as `root`, hardcode secrets in `ENV`, mount `/var/run/docker.sock` read-write, or expose database ports publicly in production.
 
-This document serves as the containerization decision matrix and Dockerfile specification reference for AI agents building production multi-stage images and local compose environments.
+## Verification
 
----
+- Verify all Compose services reach `healthy` status via `docker compose ps`.
+- Ensure production images run as non-root (`docker run --rm my-app:latest whoami` returns `appuser`).
+- Report failed or skipped checks.
 
-## Tech Stack & Base Image Manifest
+## References
 
-- **Container Engine**: Docker Engine 26+ / Docker Compose v2
-- **Frontend Base Image**: Node 25 Alpine (`node:25-alpine`)
-- **FastAPI Base Image**: Python 3.12 UV Slim (`ghcr.io/astral-sh/uv:python3.12-trixie-slim`)
-- **Laravel Base Image**: PHP 8.3 FPM Alpine (`php:8.3-fpm-alpine`)
-- **Database Image**: PostgreSQL 18 Alpine (`postgres:18-alpine`)
-- **Cache & Queue Image**: Redis 8.6 Alpine (`redis:8.6-alpine`)
-- **Ingress Proxy**: Traefik v3.0
-
----
-
-## Sub-Skill Deep Dive References
-
-- **Multi-Stage Builds**: [multi-stage-builds.md](./references/multi-stage-builds.md)
-- **Non-Root Security**: [security-and-non-root.md](./references/security-and-non-root.md)
-- **Frontend Dockerfile**: [frontend-dockerfile.md](./references/frontend-dockerfile.md)
-- **FastAPI Dockerfile**: [fastapi-dockerfile.md](./references/fastapi-dockerfile.md)
-- **Compose Dev Environment**: [docker-compose-dev.md](./references/docker-compose-dev.md)
-- **Traefik Stack**: [compose-traefik-postgres-redis.md](./references/compose-traefik-postgres-redis.md)
-- **Healthchecks & Networks**: [healthchecks-and-networks.md](./references/healthchecks-and-networks.md)
-
----
-
-## 1. Docker Architectural Decision Matrix
-
-| Domain / Responsibility | Standard Pattern | Architectural Rule |
-| :--- | :--- | :--- |
-| **Image Size Optimization** | Multi-Stage Builds | Separate build toolchains from final runtime stage. Max size < 200MB. |
-| **Container Hardening** | Non-Root User Execution | Create dedicated app user (`USER appuser`) avoiding root privilege escalation. |
-| **Service Discovery** | Internal Compose Networks | Communicate via service names (`db`, `redis`); isolate frontend and backend networks. |
-| **Container Health** | Native Healthchecks | Declare `healthcheck:` with test commands (`pg_isready`, `redis-cli ping`). |
-| **Development Workflow** | Docker Compose Dev | Mount host directories via bind mounts with auto-reload flags enabled. |
-
----
-
-## 2. Production Code Standard Pattern
-
-```dockerfile
-# Multi-stage Dockerfile for FastAPI (ghcr.io/astral-sh/uv)
-FROM ghcr.io/astral-sh/uv:python3.12-trixie-slim AS builder
-
-WORKDIR /app
-COPY pyproject.toml uv.lock /app/
-RUN uv sync --frozen --no-dev --no-install-project
-
-FROM python:3.12-slim AS runner
-
-WORKDIR /app
-RUN groupadd -g 10001 appgroup && \
-    useradd -u 10001 -g appgroup -s /bin/bash -m appuser
-
-COPY --from=builder /app/.venv /app/.venv
-COPY ./app /app/app
-
-ENV PATH="/app/.venv/bin:$PATH"
-USER appuser:appgroup
-
-EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
----
-
-## Forbidden Anti-Patterns
-
-- **Running as Root**: Leaving default `root` user active in production container instances.
-- **Single-Stage Heavy Images**: Packaging build compilers (gcc, g++, npm cache) into final runner images.
-- **Exposing Databases Publicly**: Mapping database ports (`5432:5432`) to `0.0.0.0` in production stacks.
-- **Missing Healthcheck Configurations**: Deploying services without `healthcheck` declarations in Compose files.
-
----
-
-## Verification & Quality Assurance
-
-- **Image Lint Assertion**: Run `hadolint Dockerfile` verifying zero security warnings.
-- **Runtime Health Check**: Run `docker compose ps` asserting all services reach `healthy` status.
+- [dockerfile.md](./references/dockerfile.md) — Read when writing or optimizing multi-stage, FastAPI, or frontend Dockerfiles.
+- [compose.md](./references/compose.md) — Read when defining Docker Compose dev/prod stacks, `x-limits`/`x-worker` anchors, or service healthchecks.
+- [networking.md](./references/networking.md) — Read when configuring internal networks, `depends_on` readiness, or Traefik v3 TLS ingress.
+- [security.md](./references/security.md) — Read when hardening containers, enforcing non-root execution, managing secrets, or scanning images.

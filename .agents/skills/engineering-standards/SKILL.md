@@ -1,75 +1,43 @@
 ---
 name: engineering-standards
-description: >-
- Use this skill whenever defining or checking software development standards, Git branching strategies, Conventional Commits, Pull Request standards, code review checklists, multi-tenancy isolation (tenant_id), RFC 7807 Problem Details error handling, structured JSON logging, or testing strategies (Unit, Integration, Playwright E2E).
+description: Defines software engineering standards for Git workflows, Conventional Commits, pull requests, code reviews, multi-tenant isolation, RFC 7807 error handling, structured JSON logging, fault tolerance, and testing strategies. Use when establishing, reviewing, or enforcing repository standards, architecture patterns, observability, or testing practices.
 ---
 
-# Engineering Standards & SaaS Architecture Skill Registry
+## Guidelines
 
-This document serves as the master decision matrix and engineering specification reference for AI agents implementing software development standards, testing strategies, structured logging, and SaaS architectural patterns.
+- Follow Conventional Commits 1.0.0 (`type(scope): imperative summary`) and SemVer 2.0.0 (`MAJOR.MINOR.PATCH`).
+- Use short-lived branches (`feature/issue-desc`, `fix/bug-desc`) merged into `main` via pull request and squash-and-merge.
+- Enforce `tenant_id` scoping (or PostgreSQL RLS) on every multi-tenant database query, mutation, and lookup.
+- Return RFC 7807 Problem Details (`type`, `title`, `status`, `detail`, `instance`) for API error responses.
+- Emit machine-parseable JSON logs containing `timestamp`, `level`, `trace_id`, `span_id`, and `tenant_id`.
+- Wrap external I/O with timeouts, circuit breakers, and retries with exponential backoff and jitter.
+- Maintain at least 80% test coverage across unit, integration, and Playwright E2E layers.
+- Never push directly to `main`, write vague commit messages (`"wip"`, `"fix stuff"`), swallow exceptions silently, log unstructured strings, or query multi-tenant tables without `tenant_id`.
 
----
+## Patterns
 
-## Core Standards & Tooling Manifest
+### Structured JSON Log Event
 
-- **Version Control & Workflows**: Git 2.45+ (Trunk-Based / Feature-Branch Strategy)
-- **Commit Format**: Conventional Commits 1.0.0 (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`)
-- **Semantic Versioning**: SemVer 2.0.0 (`MAJOR.MINOR.PATCH`)
-- **Testing Pyramid**: Unit Tests (80%+ coverage), Integration Tests, E2E Tests (Playwright)
-- **Structured Logging**: JSON format with OpenTelemetry W3C Trace Context (`trace_id`, `span_id`, `tenant_id`)
-- **SaaS Architecture**: Multi-Tenancy (Row-Level Security / Tenant-Isolated Schemas), RFC 7807 Problem Details
-
----
-
-## Sub-Skill Deep Dive References
-
-- **Branching Strategy**: [branching-strategy.md](./references/branching-strategy.md)
-- **Commit Conventions**: [commit-conventions.md](./references/commit-conventions.md)
-- **Pull Request Standards**: [pull-request-standards.md](./references/pull-request-standards.md)
-- **Code Review Checklist**: [code-review-checklist.md](./references/code-review-checklist.md)
-- **Unit Testing Strategy**: [unit-testing.md](./references/unit-testing.md)
-- **Integration Testing**: [integration-testing.md](./references/integration-testing.md)
-- **E2E Testing (Playwright)**: [e2e-testing.md](./references/e2e-testing.md)
-- **Test-Driven Guidelines**: [test-driven-guidelines.md](./references/test-driven-guidelines.md)
-- **Structured Logging**: [structured-logging.md](./references/structured-logging.md)
-- **Context & Tracing**: [context-and-tracing.md](./references/context-and-tracing.md)
-- **Metrics & Alerts**: [metrics-and-alerts.md](./references/metrics-and-alerts.md)
-- **Multi-Tenancy SaaS**: [multi-tenancy.md](./references/multi-tenancy.md)
-- **Error Handling Standards**: [error-handling-standards.md](./references/error-handling-standards.md)
-- **Fault Tolerance & Retries**: [fault-tolerance-reliability.md](./references/fault-tolerance-reliability.md)
-- **Security & Compliance**: [security-and-compliance.md](./references/security-and-compliance.md)
-
----
-
-## 1. Engineering Standards Decision Matrix
-
-| Engineering Area | Standard Pattern | Architectural Rule |
-| :--- | :--- | :--- |
-| **Branch Naming** | `feature/issue-desc`, `fix/bug-desc` | Short-lived branches merged back to `main` via squash-and-merge. |
-| **Commit Messages** | `type(scope): imperative summary` | Mandatory `type` tag; concise summary in lowercase without trailing period. |
-| **Multi-Tenancy** | Scope by `tenant_id` | Enforce explicit `where('tenant_id', tenantId)` filtering on every DB query. |
-| **Structured Logs** | JSON Key-Value Format | Emit machine-parseable JSON logs containing timestamp, level, trace_id, and tenant_id. |
-| **Fault Tolerance** | Retries with Exponential Jitter | Wrap external I/O with circuit breakers, timeouts, and randomized exponential backoffs. |
-| **Error Format** | RFC 7807 Problem Details | Return standard JSON error payloads (`type`, `title`, `status`, `detail`, `instance`). |
-
----
-
-## 2. Production Code Standard Pattern
+Emit structured JSON log lines with OpenTelemetry W3C Trace Context and tenant metadata.
 
 ```json
 {
- "timestamp": "2026-08-06T08:30:00.000Z",
- "level": "INFO",
- "logger": "app.services.order_service",
- "message": "Order created successfully",
- "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
- "span_id": "00f067aa0ba902b7",
- "tenant_id": "tenant_12345",
- "user_id": "usr_9988",
- "order_id": "ord_7711",
- "amount": 149.99
+  "timestamp": "2026-08-06T08:30:00.000Z",
+  "level": "INFO",
+  "logger": "app.services.order_service",
+  "message": "Order created successfully",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "span_id": "00f067aa0ba902b7",
+  "tenant_id": "tenant_12345",
+  "user_id": "usr_9988",
+  "order_id": "ord_7711",
+  "amount": 149.99
 }
 ```
+
+### Conventional Commit Message
+
+Use concise lowercase summaries without a trailing period, with optional body and issue footer.
 
 ```text
 feat(auth): implement OAuth2 JWT refresh token rotation strategy
@@ -81,19 +49,18 @@ feat(auth): implement OAuth2 JWT refresh token rotation strategy
 Closes #142
 ```
 
----
+## Verification
 
-## Forbidden Anti-Patterns
+- Verify commit messages pass `npx commitlint`.
+- Ensure CI enforces at least 80% test coverage and green unit, integration, and E2E suites before merge.
+- Run static analysis and security checks against changed code.
+- Report failed or skipped checks.
 
-- **Direct Pushes to Main**: Pushing code directly to protected primary branches without pull requests and green CI checks.
-- **Vague Commit Messages**: Using generic commit messages like `"wip"`, `"fix stuff"`, or `"updates"`.
-- **Cross-Tenant Data Leakage**: Querying multi-tenant database tables without explicit `tenant_id` filters or RLS policies.
-- **Unstructured String Logging**: Writing `print("User logged in " + str(user))` instead of JSON key-value log events.
-- **Silent Exception Swallowing**: Swallowing errors in empty `try/except` blocks without logging context or re-raising.
+## References
 
----
-
-## Verification & Quality Assurance
-
-- **Commit Validation**: Run `npx commitlint` on Git hooks ensuring Conventional Commits compliance.
-- **Coverage Enforcement**: Assert min 80% test coverage requirement in CI pipelines before allowing PR merge.
+- [craftsmanship.md](references/craftsmanship.md) — Read when designing modules, writing/refactoring code, or reviewing Clean Code, Pragmatic Programmer, and Clean Architecture principles.
+- [git-and-reviews.md](references/git-and-reviews.md) — Read when naming branches, writing commits, opening PRs, or reviewing code.
+- [architecture.md](references/architecture.md) — Read when implementing multi-tenancy, RFC 7807 errors, or retries/timeouts.
+- [security.md](references/security.md) — Read when writing security-sensitive code, validating input, handling authz/secrets, or configuring HTTP security boundaries.
+- [observability.md](references/observability.md) — Read when adding structured logging, OpenTelemetry tracing, or metrics and alerts.
+- [testing.md](references/testing.md) — Read when writing unit, integration, or Playwright E2E tests or following TDD.

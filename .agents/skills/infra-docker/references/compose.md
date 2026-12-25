@@ -68,7 +68,7 @@ services:
       start_period: 10s
 
   redis:
-    image: redis:8.6-alpine
+    image: redis:8.12-alpine
     ports:
       - "6379:6379"
     healthcheck:

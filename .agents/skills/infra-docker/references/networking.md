@@ -26,7 +26,7 @@ services:
       - backend_net
 
   redis:
-    image: redis:8.6-alpine
+    image: redis:8.12-alpine
     networks:
       - backend_net
 

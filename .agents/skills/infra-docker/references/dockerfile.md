@@ -1,7 +1,7 @@
 ## Guidelines
 
 - Separate dependency compilation from runtime stages using multi-stage builds.
-- Prefer lightweight Slim or Alpine base images (`node:22-slim`, `nginx:alpine`, `ghcr.io/astral-sh/uv:python3.12-trixie-slim`, `python:3.12-slim-trixie`).
+- Prefer lightweight Slim, trixie or Alpine base images (`node:26.15.1-trixie`, `nginx:alpine`, `ghcr.io/astral-sh/uv:python3.12-trixie-slim`, `python:3.12-slim-trixie`).
 - Copy dependency manifests (`package*.json`, `pyproject.toml`, `uv.lock`) before application source code to preserve layer caching.
 - Use BuildKit cache mounts (`--mount=type=cache,target=/root/.cache/uv`) for `uv sync`.
 - Set `PYTHONUNBUFFERED=1` and `UV_PROJECT_ENVIRONMENT=/app/.venv` for Python containers.
@@ -14,7 +14,7 @@
 Use for production React, Vue 3, Svelte, or Vite static bundles.
 
 ```dockerfile
-FROM node:22-slim AS builder
+FROM node:26.15.1-trixie AS builder
 WORKDIR /app
 
 COPY package*.json ./
@@ -38,7 +38,7 @@ CMD ["nginx", "-g", "daemon off;"]
 Use for local development with bind mounts and hot reload.
 
 ```dockerfile
-FROM node:22-slim
+FROM node:26.15.1-trixie
 
 WORKDIR /app
 

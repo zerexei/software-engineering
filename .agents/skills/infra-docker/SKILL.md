@@ -6,7 +6,7 @@ description: Use when building, debugging or reviewing Dockerfiles, Docker Compo
 ## Guidelines
 
 - Separate build toolchains from final runtime images using multi-stage builds (< 50MB static, < 200MB Python/Node).
-- Prefer lightweight base images (`node:22-slim`, `ghcr.io/astral-sh/uv:python3.12-trixie-slim`, `php:8.3-fpm-alpine`, `postgres:18-alpine`, `redis:8.6-alpine`, `traefik:v3.0`), deferring to the target repo's already-pinned versions when present.
+- Prefer lightweight base images (`node:26.15.1-trixie`, `ghcr.io/astral-sh/uv:python3.12-trixie-slim`, `php:8.6-fpm-trixie`, `postgres:18-alpine`, `redis:8.12-alpine`, `traefik:v3.0`), deferring to the target repo's already-pinned versions when present.
 - Use dedicated non-root users (`USER appuser:appgroup`) for all production runtime containers.
 - Use `x-limits` and `x-worker` YAML anchors in Compose files to standardize resource limits and worker heartbeat checks.
 - Use `depends_on` with `condition: service_healthy` when services depend on databases, caches, or upstream readiness.

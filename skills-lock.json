@@ -1,29 +1,33 @@
 {
-  "version": 1,
   "skills": {
     "adrelle-design-system": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "commit": "e197ab9e353d59db6bba8fb5b69bb7f4988566a9",
+      "computedHash": "f0d0db53de1dd78b1c9a7ea46aea5a9eded7d13a94e72fa9aa791f3953f2b061",
       "skillPath": ".agents/skills/adrelle-design-system/SKILL.md",
-      "computedHash": "21651988fa7037305172348c64778e188ccd75b823c4bcbc1e46fe9c6a54ac39"
+      "source": "adrelle-invent/design-system",
+      "sourceType": "github"
     },
     "frontend-core": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "commit": "e197ab9e353d59db6bba8fb5b69bb7f4988566a9",
+      "computedHash": "fdf0f9bc586010edd6898c414de271f9637d2d57a585f55213ba361906272278",
       "skillPath": ".agents/skills/frontend-core/SKILL.md",
-      "computedHash": "b469da1832f4b5d33bb88f7c9613728a044bda71631fe1e590db16206b42eb1a"
+      "source": "adrelle-invent/design-system",
+      "sourceType": "github"
     },
     "react": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "commit": "e197ab9e353d59db6bba8fb5b69bb7f4988566a9",
+      "computedHash": "05d320bc20a56d58262abda19d3844a8a16858ba13bc35eed84d2b499ca6dd1a",
       "skillPath": ".agents/skills/react/SKILL.md",
-      "computedHash": "38b0552ce1d616766194ca1c88b4e6a6e617f4635d4f344531df7a942eca7452"
+      "source": "adrelle-invent/design-system",
+      "sourceType": "github"
     },
     "vue": {
-      "source": "adrelle-invent/design-system",
-      "sourceType": "github",
+      "commit": "e197ab9e353d59db6bba8fb5b69bb7f4988566a9",
+      "computedHash": "91c3ed365e719c72090a4bf31d809cc77f5e39bf77149a5399499b19b62ae45f",
       "skillPath": ".agents/skills/vue/SKILL.md",
-      "computedHash": "487858016c2753979938064be33dee14f1d714edf583d500a92b09fe8346dea7"
+      "source": "adrelle-invent/design-system",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

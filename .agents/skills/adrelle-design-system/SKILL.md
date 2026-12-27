@@ -1,25 +1,37 @@
 ---
 name: adrelle-design-system
-description: Use for UI work in packages that define or depend on @adrelle/design-system. Check the relevant package.json and reuse the installed tokens, classes and components.
+description: Guides product UI design, implementation and review using shared components, semantic tokens and responsive interaction patterns. Use when the relevant package.json defines or depends on @adrelle/design-system.
 ---
 
 ## Guidelines
 
-- Check `package.json` first; whenever `@adrelle/design-system` is present, use its tokens, classes, and components instead of creating custom CSS or an ad-hoc design system.
-- Inspect the installed package version's exports and CSS entrypoints (`node_modules/@adrelle/design-system/` or local `src/css/`) to confirm exact token names, component classes, and layout utilities—never guess obsolete classes.
-- Use CSS variables and semantic theme tokens for colors, borders, radii, and spacing; rely on `.dark` on `:root` (`<html class="dark">`) to switch themes instead of adding manual `dark:` utility prefixes.
-- Never introduce AI visual artifacts (purple glow orbs, decorative emojis in buttons/headers, or arbitrary non-standard border radii).
+- Inspect the closest existing screen, its shared components and the surrounding navigation before choosing a pattern. Read only the references relevant to the task.
+- Use shared components and semantic tokens first. Extend them locally when the task requires behavior or layout the installed package lacks.
+- Use the project’s existing theme mechanism. When `.dark` on `<html>` controls the theme, let semantic variables handle color changes.
+- Never guess class names, tokens or exports. Check the installed version in `node_modules/@adrelle/design-system/` or the package’s local `src/css/`.
+
+## Design Principles
+
+- Identify the audience, the task that brought them here and the outcome they need. Give the next action clear emphasis and keep secondary actions discoverable.
+- For a new product, choose a visual direction and interaction model that fit the content and expected frequency of use. Treat reference layouts as adaptable examples.
+- For an existing product, preserve familiar workflows, vocabulary, typography, spacing and density. Keep focused fixes local. For a requested redesign, identify what should change and which conventions should carry over.
+- Reveal advanced options as needed. Keep information that affects a decision visible before the user acts.
+- Give each element a purpose. Remove repeated labels, competing actions and decoration that obscures the content.
 
 ## Patterns
 
-### Stylesheet Setup (Tailwind CSS v4)
+### Tailwind CSS v4
+
+When the project uses Tailwind CSS v4, load the design system after Tailwind in the main stylesheet.
 
 ```css
 @import "tailwindcss";
 @import "@adrelle/design-system/app.css";
 ```
 
-For projects without Tailwind, import the bundle directly:
+### Standalone CSS
+
+When the project does not use Tailwind, import the bundled stylesheet once at the application entry point.
 
 ```css
 @import "@adrelle/design-system";
@@ -27,7 +39,16 @@ For projects without Tailwind, import the bundle directly:
 
 ## Verification
 
-- Verify all UI components reuse `@adrelle/design-system` classes/tokens matching the installed version.
-- Verify dark/light mode toggles cleanly via `.dark` on `<html>` with no broken contrast.
-- Run the project's build/lint checks and inspect rendered states if UI changed.
-- Report failed or skipped checks.
+- Verify the user can complete the changed task, recover from failures and return without losing context.
+- For visual changes, inspect the rendered UI in a browser when available. Check desktop and mobile widths with realistic content. Look for overflow, clipped overlays and actions that become unreachable.
+- Exercise the affected interactions with keyboard and pointer input. Check relevant loading, empty and error states and supported themes. If browser inspection is unavailable, report what remains visually unverified.
+- Run the project’s lint, test and build scripts with its configured package manager.
+- Report failed or skipped checks and any assumptions that affect the experience.
+
+## References
+
+- [design-principles.md](references/design-principles.md) — Read when starting a product, redesigning a workflow, prioritizing content or writing product copy.
+- [visual-language.md](references/visual-language.md) — Read when adjusting hierarchy, typography, spacing, color or responsive density.
+- [interaction-patterns.md](references/interaction-patterns.md) — Read when designing actions, feedback, navigation, focus behavior or recovery.
+- [product-layout.md](references/product-layout.md) — Read when implementing a landing page footer, app shell, sidebar, mobile drawer or account settings popup.
+- [loading-and-empty-states.md](references/loading-and-empty-states.md) — Read when implementing skeleton loaders, refresh behavior, empty results or partial failures.

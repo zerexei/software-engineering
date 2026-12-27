@@ -5,6 +5,9 @@ description: Use when writing, reviewing or debugging GitHub Actions workflows f
 
 ## Guidelines
 
+- Default to authoring, reviewing and validating workflows. Treat publishing and deployment examples as reference configurations. Publish artifacts or trigger deployments only when explicitly requested.
+- Restrict releases to trusted events and preserve environment protections, required approvals and rollback procedures.
+
 - Set minimal `permissions:` per workflow/job and pin third-party GitHub Actions to full commit SHAs (or verified major tags where policy allows).
 - Authenticate to cloud providers via OIDC federation; never store long-lived static AWS access keys in repository secrets.
 - Gate builds and deployments on passing lint, type-check, test/coverage, and security scan (`trivy`, `gitleaks`) jobs.

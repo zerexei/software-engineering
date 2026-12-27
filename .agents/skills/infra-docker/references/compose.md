@@ -83,7 +83,6 @@ volumes:
 
 ## Verification
 
-- Verify all containers start and reach `(healthy)` via `docker compose up -d && docker compose ps`.
-- Ensure worker heartbeat containers update `/tmp/worker-progress` within `start_period` (120s).
-- Run `docker compose config` to validate YAML anchors and interpolation.
+- Validate YAML anchors and interpolation with `docker compose config --quiet`.
+- Inspect existing services with `docker compose ps`. When startup is requested, verify configured health checks pass and workers update `/tmp/worker-progress` within `start_period` (120s).
 - Report failed or skipped checks.

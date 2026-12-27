@@ -5,10 +5,13 @@ description: Guides Linux server administration, Systemd service units, security
 
 ## Guidelines
 
+- Default to inspection, configuration drafting and validation. Apply live changes only when explicitly requested. Save the current configuration and identify rollback steps first.
+- Before changing SSH or firewall rules, verify administrative access and a recovery path. Limit ownership and mode changes to the intended paths.
+
 - Write defensive Bash scripts starting with `set -euo pipefail`, quote all variable expansions (`"$var"`), and avoid passing secrets on command lines or default weak passwords.
 - Run services under dedicated non-root system users with Systemd hardening (`NoNewPrivileges=true`, `ProtectSystem=strict`, `PrivateTmp=true`).
 - Enforce SSH key-only auth (`PasswordAuthentication no`, `PermitRootLogin no`) and default-deny UFW rules exposing only required ports.
-- Restrict directory/file permissions (`750`/`640`) and rotate logs via `logrotate` with capped `journald` disk usage.
+- Use restrictive modes appropriate to each path and rotate logs via `logrotate` with capped `journald` disk usage.
 - Never run unverified scripts with `sudo`, use `chmod -R 777`, or leave plaintext secrets in unit files or crontabs.
 
 ## Patterns

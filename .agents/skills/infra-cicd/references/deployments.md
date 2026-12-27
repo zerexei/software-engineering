@@ -11,12 +11,18 @@
 ### Staged Release Job Dependencies
 
 ```yaml
+# Configure protection rules for release tags and the production environment.
+on:
+  release:
+    types: [published]
+
 jobs:
   test-and-scan:
     runs-on: ubuntu-latest
     # lint, typecheck, tests, gitleaks
 
   build-and-push:
+    if: github.event.release.prerelease == false && github.ref_protected
     needs: test-and-scan
     # buildx + trivy + push immutable SHA tag
 

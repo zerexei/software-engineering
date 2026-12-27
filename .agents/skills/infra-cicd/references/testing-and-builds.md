@@ -7,35 +7,22 @@
 
 ## Patterns
 
-### Build, Scan & Push Image (OIDC + Buildx)
+### Build and Scan Without Publishing
 
 ```yaml
 jobs:
-  build-and-push:
+  validate-image:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
       - uses: docker/setup-buildx-action@v3
-      - id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPO }}
-          tags: |
-            type=sha,format=long
-            type=semver,pattern={{version}}
       - uses: docker/build-push-action@v6
         with:
           context: .
           load: true
+          push: false
           tags: app:ci-scan
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -44,13 +31,11 @@ jobs:
           image-ref: app:ci-scan
           severity: HIGH,CRITICAL
           exit-code: "1"
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          cache-from: type=gha
 ```
+
+For release workflows, publish the exact scanned image under an immutable
+commit SHA tag. Grant ECR access via OIDC only in the protected publishing
+job after tests and scans pass. Keep registry credentials out of PR jobs.
 
 ## Verification
 

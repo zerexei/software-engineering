@@ -5,6 +5,9 @@ description: Use when building, debugging or reviewing Dockerfiles, Docker Compo
 
 ## Guidelines
 
+- Default to configuration authoring, inspection and validation. Start, stop, recreate or remove containers only when explicitly requested.
+- Preserve existing volumes, networks and persistent application data.
+
 - Separate build toolchains from final runtime images using multi-stage builds (< 50MB static, < 200MB Python/Node).
 - Prefer lightweight base images (`node:26.15.1-trixie`, `ghcr.io/astral-sh/uv:python3.12-trixie-slim`, `php:8.6-fpm-trixie`, `postgres:18-alpine`, `redis:8.12-alpine`, `traefik:v3.0`), deferring to the target repo's already-pinned versions when present.
 - Use dedicated non-root users (`USER appuser:appgroup`) for all production runtime containers.
@@ -15,8 +18,8 @@ description: Use when building, debugging or reviewing Dockerfiles, Docker Compo
 
 ## Verification
 
-- Verify all Compose services reach `healthy` status via `docker compose ps`.
-- Ensure production images run as non-root (`docker run --rm my-app:latest whoami` returns `appuser`).
+- Validate Compose files with `docker compose config --quiet`. Inspect existing service health with `docker compose ps`.
+- Check the configured non-root user in the final Dockerfile stage and any Compose overrides.
 - Report failed or skipped checks.
 
 ## References

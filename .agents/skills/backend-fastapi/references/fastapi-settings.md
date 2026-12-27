@@ -105,12 +105,11 @@ APP_DEBUG=true
 APP_KEY=
 ```
 
-Generate application keys using a cryptographically secure
-random generator.
-
-```bash
-uv run python -c "import secrets; print(secrets.token_urlsafe(32))"
-```
+Generate APP_KEY with a cryptographically secure random generator and write
+it directly to the project's secret manager or a private, ignored local
+environment file. Preserve existing keys unless rotation is requested.
+Never print or return secrets in tool output, logs or conversation.
+Report only whether the key is present and valid.
 
 ## Verification
 
